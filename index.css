@@ -1,0 +1,58 @@
+:root{
+	--bg:#0f1724;
+	--surface:#0b1220;
+	--muted:#9aa4b2;
+	--accent:#7c5cff;
+	--accent-2:#3ddc97;
+	--text:#e6eef6;
+	--container-width:1100px;
+	--radius:10px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+	background:linear-gradient(180deg,var(--bg),#071022);
+	color:var(--text);
+	-webkit-font-smoothing:antialiased;
+}
+
+.container{max-width:var(--container-width);width:90%;margin:0 auto}
+
+.site-header{background:transparent;padding:18px 0}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:1.15rem}
+.nav a{color:var(--muted);text-decoration:none;margin-left:20px}
+.nav a:hover{color:var(--text)}
+
+.hero{padding:80px 0;background:linear-gradient(120deg,rgba(124,92,255,0.08),rgba(61,220,151,0.03));border-bottom:1px solid rgba(255,255,255,0.02)}
+.hero-inner{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.hero .name{color:var(--accent);}
+.lead{color:var(--muted);max-width:55ch}
+.btn{display:inline-block;padding:10px 16px;background:var(--accent);color:white;border-radius:8px;text-decoration:none}
+
+.about,.projects,.contact{padding:64px 0}
+.about h2,.projects h2,.contact h2{margin-top:0}
+.skills{display:flex;gap:12px;padding:0;list-style:none}
+.skills li{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.02)}
+.card h3{margin-top:0}
+.link{color:var(--accent-2);text-decoration:none}
+
+.site-footer{padding:24px 0;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+
+/* Responsive */
+@media (max-width:900px){
+	.grid{grid-template-columns:repeat(2,1fr)}
+	.header-inner{flex-direction:row}
+}
+@media (max-width:600px){
+	.grid{grid-template-columns:1fr}
+	.header-inner{flex-direction:column;align-items:flex-start;gap:12px}
+	.nav a{margin-left:0;margin-right:12px}
+	.hero{padding:48px 0}
+}
